@@ -1,0 +1,1974 @@
+
+Proyecto2.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000032  00800100  00000a36  00000aea  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         00000a36  00000000  00000000  000000b4  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000052  00800132  00800132  00000b1c  2**0
+                  ALLOC
+  3 .eeprom       00000020  00810000  00810000  00000b1c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  4 .comment      00000030  00000000  00000000  00000b3c  2**0
+                  CONTENTS, READONLY
+  5 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  00000b6c  2**2
+                  CONTENTS, READONLY
+  6 .debug_aranges 00000218  00000000  00000000  00000bb0  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_info   00001ab2  00000000  00000000  00000dc8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_abbrev 00000cbb  00000000  00000000  0000287a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_line   0000106a  00000000  00000000  00003535  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_frame  00000394  00000000  00000000  000045a0  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_str    00000822  00000000  00000000  00004934  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_loc    00000a96  00000000  00000000  00005156  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 13 .debug_ranges 00000160  00000000  00000000  00005bec  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
+   4:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+   8:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+   c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  10:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  14:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  18:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  1c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  20:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  24:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  28:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  2c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  30:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  34:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  38:	0c 94 f9 02 	jmp	0x5f2	; 0x5f2 <__vector_14>
+  3c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  40:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  44:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  48:	0c 94 d5 03 	jmp	0x7aa	; 0x7aa <__vector_18>
+  4c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  50:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  54:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  58:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  5c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  60:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  64:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+
+00000068 <__ctors_end>:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+
+00000074 <__do_copy_data>:
+  74:	11 e0       	ldi	r17, 0x01	; 1
+  76:	a0 e0       	ldi	r26, 0x00	; 0
+  78:	b1 e0       	ldi	r27, 0x01	; 1
+  7a:	e6 e3       	ldi	r30, 0x36	; 54
+  7c:	fa e0       	ldi	r31, 0x0A	; 10
+  7e:	02 c0       	rjmp	.+4      	; 0x84 <__do_copy_data+0x10>
+  80:	05 90       	lpm	r0, Z+
+  82:	0d 92       	st	X+, r0
+  84:	a2 33       	cpi	r26, 0x32	; 50
+  86:	b1 07       	cpc	r27, r17
+  88:	d9 f7       	brne	.-10     	; 0x80 <__do_copy_data+0xc>
+
+0000008a <__do_clear_bss>:
+  8a:	21 e0       	ldi	r18, 0x01	; 1
+  8c:	a2 e3       	ldi	r26, 0x32	; 50
+  8e:	b1 e0       	ldi	r27, 0x01	; 1
+  90:	01 c0       	rjmp	.+2      	; 0x94 <.do_clear_bss_start>
+
+00000092 <.do_clear_bss_loop>:
+  92:	1d 92       	st	X+, r1
+
+00000094 <.do_clear_bss_start>:
+  94:	a4 38       	cpi	r26, 0x84	; 132
+  96:	b2 07       	cpc	r27, r18
+  98:	e1 f7       	brne	.-8      	; 0x92 <.do_clear_bss_loop>
+  9a:	0e 94 b8 02 	call	0x570	; 0x570 <main>
+  9e:	0c 94 19 05 	jmp	0xa32	; 0xa32 <_exit>
+
+000000a2 <__bad_interrupt>:
+  a2:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+000000a6 <adc_init>:
+
+#include <avr/io.h>
+
+void adc_init(void)
+{
+    ADMUX = (1U << REFS0);
+  a6:	80 e4       	ldi	r24, 0x40	; 64
+  a8:	80 93 7c 00 	sts	0x007C, r24	; 0x80007c <__TEXT_REGION_LENGTH__+0x7f807c>
+    ADCSRA = (1U << ADEN) | (1U << ADPS2) | (1U << ADPS1) | (1U << ADPS0);
+  ac:	87 e8       	ldi	r24, 0x87	; 135
+  ae:	80 93 7a 00 	sts	0x007A, r24	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+  b2:	08 95       	ret
+
+000000b4 <adc_read>:
+}
+
+uint16_t adc_read(uint8_t channel)
+{
+    ADMUX = (ADMUX & 0xF0U) | (channel & 0x0FU);
+  b4:	ec e7       	ldi	r30, 0x7C	; 124
+  b6:	f0 e0       	ldi	r31, 0x00	; 0
+  b8:	90 81       	ld	r25, Z
+  ba:	90 7f       	andi	r25, 0xF0	; 240
+  bc:	8f 70       	andi	r24, 0x0F	; 15
+  be:	89 2b       	or	r24, r25
+  c0:	80 83       	st	Z, r24
+    ADCSRA |= (1U << ADSC);
+  c2:	ea e7       	ldi	r30, 0x7A	; 122
+  c4:	f0 e0       	ldi	r31, 0x00	; 0
+  c6:	80 81       	ld	r24, Z
+  c8:	80 64       	ori	r24, 0x40	; 64
+  ca:	80 83       	st	Z, r24
+
+    while ((ADCSRA & (1U << ADSC)) != 0U)
+  cc:	80 91 7a 00 	lds	r24, 0x007A	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+  d0:	86 fd       	sbrc	r24, 6
+  d2:	fc cf       	rjmp	.-8      	; 0xcc <adc_read+0x18>
+    {
+    }
+
+    return ADC;
+  d4:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <__TEXT_REGION_LENGTH__+0x7f8078>
+  d8:	90 91 79 00 	lds	r25, 0x0079	; 0x800079 <__TEXT_REGION_LENGTH__+0x7f8079>
+}
+  dc:	08 95       	ret
+
+000000de <button_pressed>:
+    return button_pressed(&PLAY_BUTTON_PINREG, (1U << PLAY_BUTTON_PIN), nowMs, &g_lastPlayMs);
+}
+
+static bool button_pressed(volatile uint8_t *pinReg, uint8_t pinMask, uint16_t nowMs, uint16_t *lastMs)
+{
+    if (((*pinReg & pinMask) != 0U) || ((uint16_t)(nowMs - *lastMs) < BUTTON_DEBOUNCE_MS))
+  de:	fc 01       	movw	r30, r24
+  e0:	80 81       	ld	r24, Z
+  e2:	68 23       	and	r22, r24
+  e4:	69 f4       	brne	.+26     	; 0x100 <button_pressed+0x22>
+  e6:	f9 01       	movw	r30, r18
+  e8:	80 81       	ld	r24, Z
+  ea:	91 81       	ldd	r25, Z+1	; 0x01
+  ec:	ba 01       	movw	r22, r20
+  ee:	68 1b       	sub	r22, r24
+  f0:	79 0b       	sbc	r23, r25
+  f2:	64 3b       	cpi	r22, 0xB4	; 180
+  f4:	71 05       	cpc	r23, r1
+  f6:	30 f0       	brcs	.+12     	; 0x104 <button_pressed+0x26>
+    {
+        return false;
+    }
+
+    *lastMs = nowMs;
+  f8:	51 83       	std	Z+1, r21	; 0x01
+  fa:	40 83       	st	Z, r20
+    return true;
+  fc:	81 e0       	ldi	r24, 0x01	; 1
+  fe:	08 95       	ret
+
+static bool button_pressed(volatile uint8_t *pinReg, uint8_t pinMask, uint16_t nowMs, uint16_t *lastMs)
+{
+    if (((*pinReg & pinMask) != 0U) || ((uint16_t)(nowMs - *lastMs) < BUTTON_DEBOUNCE_MS))
+    {
+        return false;
+ 100:	80 e0       	ldi	r24, 0x00	; 0
+ 102:	08 95       	ret
+ 104:	80 e0       	ldi	r24, 0x00	; 0
+    }
+
+    *lastMs = nowMs;
+    return true;
+}
+ 106:	08 95       	ret
+
+00000108 <buttons_init>:
+
+static bool button_pressed(volatile uint8_t *pinReg, uint8_t pinMask, uint16_t nowMs, uint16_t *lastMs);
+
+void buttons_init(void)
+{
+    MODE_BUTTON_DDR &= ~(1U << MODE_BUTTON_PIN);
+ 108:	8a b1       	in	r24, 0x0a	; 10
+ 10a:	8f 7b       	andi	r24, 0xBF	; 191
+ 10c:	8a b9       	out	0x0a, r24	; 10
+    MODE_BUTTON_PORT |= (1U << MODE_BUTTON_PIN);
+ 10e:	8b b1       	in	r24, 0x0b	; 11
+ 110:	80 64       	ori	r24, 0x40	; 64
+ 112:	8b b9       	out	0x0b, r24	; 11
+
+    SAVE_BUTTON_DDR &= ~(1U << SAVE_BUTTON_PIN);
+ 114:	84 b1       	in	r24, 0x04	; 4
+ 116:	8e 7f       	andi	r24, 0xFE	; 254
+ 118:	84 b9       	out	0x04, r24	; 4
+    SAVE_BUTTON_PORT |= (1U << SAVE_BUTTON_PIN);
+ 11a:	85 b1       	in	r24, 0x05	; 5
+ 11c:	81 60       	ori	r24, 0x01	; 1
+ 11e:	85 b9       	out	0x05, r24	; 5
+
+    SLOT_BUTTON_DDR &= ~(1U << SLOT_BUTTON_PIN);
+ 120:	8a b1       	in	r24, 0x0a	; 10
+ 122:	8f 77       	andi	r24, 0x7F	; 127
+ 124:	8a b9       	out	0x0a, r24	; 10
+    SLOT_BUTTON_PORT |= (1U << SLOT_BUTTON_PIN);
+ 126:	8b b1       	in	r24, 0x0b	; 11
+ 128:	80 68       	ori	r24, 0x80	; 128
+ 12a:	8b b9       	out	0x0b, r24	; 11
+
+    PLAY_BUTTON_DDR &= ~(1U << PLAY_BUTTON_PIN);
+ 12c:	84 b1       	in	r24, 0x04	; 4
+ 12e:	8d 7f       	andi	r24, 0xFD	; 253
+ 130:	84 b9       	out	0x04, r24	; 4
+    PLAY_BUTTON_PORT |= (1U << PLAY_BUTTON_PIN);
+ 132:	85 b1       	in	r24, 0x05	; 5
+ 134:	82 60       	ori	r24, 0x02	; 2
+ 136:	85 b9       	out	0x05, r24	; 5
+ 138:	08 95       	ret
+
+0000013a <buttons_mode_pressed>:
+}
+
+bool buttons_mode_pressed(uint16_t nowMs)
+{
+    return button_pressed(&MODE_BUTTON_PINREG, (1U << MODE_BUTTON_PIN), nowMs, &g_lastModeMs);
+ 13a:	28 e3       	ldi	r18, 0x38	; 56
+ 13c:	31 e0       	ldi	r19, 0x01	; 1
+ 13e:	ac 01       	movw	r20, r24
+ 140:	60 e4       	ldi	r22, 0x40	; 64
+ 142:	89 e2       	ldi	r24, 0x29	; 41
+ 144:	90 e0       	ldi	r25, 0x00	; 0
+ 146:	0e 94 6f 00 	call	0xde	; 0xde <button_pressed>
+}
+ 14a:	08 95       	ret
+
+0000014c <buttons_save_pressed>:
+
+bool buttons_save_pressed(uint16_t nowMs)
+{
+    return button_pressed(&SAVE_BUTTON_PINREG, (1U << SAVE_BUTTON_PIN), nowMs, &g_lastSaveMs);
+ 14c:	26 e3       	ldi	r18, 0x36	; 54
+ 14e:	31 e0       	ldi	r19, 0x01	; 1
+ 150:	ac 01       	movw	r20, r24
+ 152:	61 e0       	ldi	r22, 0x01	; 1
+ 154:	83 e2       	ldi	r24, 0x23	; 35
+ 156:	90 e0       	ldi	r25, 0x00	; 0
+ 158:	0e 94 6f 00 	call	0xde	; 0xde <button_pressed>
+}
+ 15c:	08 95       	ret
+
+0000015e <buttons_slot_pressed>:
+
+bool buttons_slot_pressed(uint16_t nowMs)
+{
+    return button_pressed(&SLOT_BUTTON_PINREG, (1U << SLOT_BUTTON_PIN), nowMs, &g_lastSlotMs);
+ 15e:	24 e3       	ldi	r18, 0x34	; 52
+ 160:	31 e0       	ldi	r19, 0x01	; 1
+ 162:	ac 01       	movw	r20, r24
+ 164:	60 e8       	ldi	r22, 0x80	; 128
+ 166:	89 e2       	ldi	r24, 0x29	; 41
+ 168:	90 e0       	ldi	r25, 0x00	; 0
+ 16a:	0e 94 6f 00 	call	0xde	; 0xde <button_pressed>
+}
+ 16e:	08 95       	ret
+
+00000170 <buttons_play_pressed>:
+
+bool buttons_play_pressed(uint16_t nowMs)
+{
+    return button_pressed(&PLAY_BUTTON_PINREG, (1U << PLAY_BUTTON_PIN), nowMs, &g_lastPlayMs);
+ 170:	22 e3       	ldi	r18, 0x32	; 50
+ 172:	31 e0       	ldi	r19, 0x01	; 1
+ 174:	ac 01       	movw	r20, r24
+ 176:	62 e0       	ldi	r22, 0x02	; 2
+ 178:	83 e2       	ldi	r24, 0x23	; 35
+ 17a:	90 e0       	ldi	r25, 0x00	; 0
+ 17c:	0e 94 6f 00 	call	0xde	; 0xde <button_pressed>
+}
+ 180:	08 95       	ret
+
+00000182 <eeprom_driver_init>:
+    {{1500U, 1500U, 1500U, 1500U}},
+    {{1500U, 1500U, 1500U, 1500U}}
+};
+
+void eeprom_driver_init(void)
+{
+ 182:	08 95       	ret
+
+00000184 <eeprom_driver_save_pose>:
+}
+
+void eeprom_driver_save_pose(uint8_t slotIndex, const pose_t *pose)
+{
+    if ((slotIndex >= EEPROM_SLOT_COUNT) || (pose == 0))
+ 184:	84 30       	cpi	r24, 0x04	; 4
+ 186:	98 f4       	brcc	.+38     	; 0x1ae <eeprom_driver_save_pose+0x2a>
+ 188:	61 15       	cp	r22, r1
+ 18a:	71 05       	cpc	r23, r1
+ 18c:	81 f0       	breq	.+32     	; 0x1ae <eeprom_driver_save_pose+0x2a>
+ 18e:	9b 01       	movw	r18, r22
+    {
+        return;
+    }
+
+    eeprom_update_block(pose, &g_savedPoses[slotIndex], sizeof(pose_t));
+ 190:	68 2f       	mov	r22, r24
+ 192:	70 e0       	ldi	r23, 0x00	; 0
+ 194:	66 0f       	add	r22, r22
+ 196:	77 1f       	adc	r23, r23
+ 198:	66 0f       	add	r22, r22
+ 19a:	77 1f       	adc	r23, r23
+ 19c:	66 0f       	add	r22, r22
+ 19e:	77 1f       	adc	r23, r23
+ 1a0:	60 50       	subi	r22, 0x00	; 0
+ 1a2:	70 40       	sbci	r23, 0x00	; 0
+ 1a4:	48 e0       	ldi	r20, 0x08	; 8
+ 1a6:	50 e0       	ldi	r21, 0x00	; 0
+ 1a8:	c9 01       	movw	r24, r18
+ 1aa:	0e 94 f7 04 	call	0x9ee	; 0x9ee <eeprom_update_block>
+ 1ae:	08 95       	ret
+
+000001b0 <eeprom_driver_load_pose>:
+}
+
+void eeprom_driver_load_pose(uint8_t slotIndex, pose_t *pose)
+{
+    if ((slotIndex >= EEPROM_SLOT_COUNT) || (pose == 0))
+ 1b0:	84 30       	cpi	r24, 0x04	; 4
+ 1b2:	98 f4       	brcc	.+38     	; 0x1da <eeprom_driver_load_pose+0x2a>
+ 1b4:	61 15       	cp	r22, r1
+ 1b6:	71 05       	cpc	r23, r1
+ 1b8:	81 f0       	breq	.+32     	; 0x1da <eeprom_driver_load_pose+0x2a>
+ 1ba:	9b 01       	movw	r18, r22
+    {
+        return;
+    }
+
+    eeprom_read_block(pose, &g_savedPoses[slotIndex], sizeof(pose_t));
+ 1bc:	68 2f       	mov	r22, r24
+ 1be:	70 e0       	ldi	r23, 0x00	; 0
+ 1c0:	66 0f       	add	r22, r22
+ 1c2:	77 1f       	adc	r23, r23
+ 1c4:	66 0f       	add	r22, r22
+ 1c6:	77 1f       	adc	r23, r23
+ 1c8:	66 0f       	add	r22, r22
+ 1ca:	77 1f       	adc	r23, r23
+ 1cc:	60 50       	subi	r22, 0x00	; 0
+ 1ce:	70 40       	sbci	r23, 0x00	; 0
+ 1d0:	48 e0       	ldi	r20, 0x08	; 8
+ 1d2:	50 e0       	ldi	r21, 0x00	; 0
+ 1d4:	c9 01       	movw	r24, r18
+ 1d6:	0e 94 e7 04 	call	0x9ce	; 0x9ce <eeprom_read_block>
+ 1da:	08 95       	ret
+
+000001dc <led_init>:
+    0x00U  /* Slot 4 */
+};
+
+void led_init(void)
+{
+    MODE_LED_DDR |= (1U << MODE_LED_PIN);
+ 1dc:	84 b1       	in	r24, 0x04	; 4
+ 1de:	84 60       	ori	r24, 0x04	; 4
+ 1e0:	84 b9       	out	0x04, r24	; 4
+    MODE_LED_PORT &= ~(1U << MODE_LED_PIN);
+ 1e2:	85 b1       	in	r24, 0x05	; 5
+ 1e4:	8b 7f       	andi	r24, 0xFB	; 251
+ 1e6:	85 b9       	out	0x05, r24	; 5
+
+    POS_LED_A_DDR |= (1U << POS_LED_A_PIN);
+ 1e8:	84 b1       	in	r24, 0x04	; 4
+ 1ea:	88 60       	ori	r24, 0x08	; 8
+ 1ec:	84 b9       	out	0x04, r24	; 4
+    POS_LED_A_PORT &= ~(1U << POS_LED_A_PIN);
+ 1ee:	85 b1       	in	r24, 0x05	; 5
+ 1f0:	87 7f       	andi	r24, 0xF7	; 247
+ 1f2:	85 b9       	out	0x05, r24	; 5
+
+    POS_LED_B_DDR |= (1U << POS_LED_B_PIN);
+ 1f4:	84 b1       	in	r24, 0x04	; 4
+ 1f6:	80 61       	ori	r24, 0x10	; 16
+ 1f8:	84 b9       	out	0x04, r24	; 4
+    POS_LED_B_PORT &= ~(1U << POS_LED_B_PIN);
+ 1fa:	85 b1       	in	r24, 0x05	; 5
+ 1fc:	8f 7e       	andi	r24, 0xEF	; 239
+ 1fe:	85 b9       	out	0x05, r24	; 5
+ 200:	08 95       	ret
+
+00000202 <led_set_mode_indicator>:
+}
+
+void led_set_mode_indicator(bool enabled)
+{
+    if (enabled)
+ 202:	88 23       	and	r24, r24
+ 204:	21 f0       	breq	.+8      	; 0x20e <led_set_mode_indicator+0xc>
+    {
+        MODE_LED_PORT |= (1U << MODE_LED_PIN);
+ 206:	85 b1       	in	r24, 0x05	; 5
+ 208:	84 60       	ori	r24, 0x04	; 4
+ 20a:	85 b9       	out	0x05, r24	; 5
+ 20c:	08 95       	ret
+    }
+    else
+    {
+        MODE_LED_PORT &= ~(1U << MODE_LED_PIN);
+ 20e:	85 b1       	in	r24, 0x05	; 5
+ 210:	8b 7f       	andi	r24, 0xFB	; 251
+ 212:	85 b9       	out	0x05, r24	; 5
+ 214:	08 95       	ret
+
+00000216 <led_show_slot>:
+
+void led_show_slot(uint8_t slotIndex, bool visible)
+{
+    uint8_t pattern = 0U;
+
+    if (!visible)
+ 216:	61 11       	cpse	r22, r1
+ 218:	07 c0       	rjmp	.+14     	; 0x228 <led_show_slot+0x12>
+    {
+        POS_LED_A_PORT &= ~(1U << POS_LED_A_PIN);
+ 21a:	85 b1       	in	r24, 0x05	; 5
+ 21c:	87 7f       	andi	r24, 0xF7	; 247
+ 21e:	85 b9       	out	0x05, r24	; 5
+        POS_LED_B_PORT &= ~(1U << POS_LED_B_PIN);
+ 220:	85 b1       	in	r24, 0x05	; 5
+ 222:	8f 7e       	andi	r24, 0xEF	; 239
+ 224:	85 b9       	out	0x05, r24	; 5
+        return;
+ 226:	08 95       	ret
+    }
+
+    if (slotIndex < EEPROM_SLOT_COUNT)
+ 228:	84 30       	cpi	r24, 0x04	; 4
+ 22a:	30 f4       	brcc	.+12     	; 0x238 <led_show_slot+0x22>
+    {
+        pattern = kSlotLedMap[slotIndex];
+ 22c:	e8 2f       	mov	r30, r24
+ 22e:	f0 e0       	ldi	r31, 0x00	; 0
+ 230:	ef 5e       	subi	r30, 0xEF	; 239
+ 232:	fe 4f       	sbci	r31, 0xFE	; 254
+ 234:	80 81       	ld	r24, Z
+ 236:	01 c0       	rjmp	.+2      	; 0x23a <led_show_slot+0x24>
+    }
+}
+
+void led_show_slot(uint8_t slotIndex, bool visible)
+{
+    uint8_t pattern = 0U;
+ 238:	80 e0       	ldi	r24, 0x00	; 0
+    if (slotIndex < EEPROM_SLOT_COUNT)
+    {
+        pattern = kSlotLedMap[slotIndex];
+    }
+
+    if ((pattern & 0x02U) != 0U)
+ 23a:	81 ff       	sbrs	r24, 1
+ 23c:	04 c0       	rjmp	.+8      	; 0x246 <led_show_slot+0x30>
+    {
+        POS_LED_A_PORT |= (1U << POS_LED_A_PIN);
+ 23e:	95 b1       	in	r25, 0x05	; 5
+ 240:	98 60       	ori	r25, 0x08	; 8
+ 242:	95 b9       	out	0x05, r25	; 5
+ 244:	03 c0       	rjmp	.+6      	; 0x24c <led_show_slot+0x36>
+    }
+    else
+    {
+        POS_LED_A_PORT &= ~(1U << POS_LED_A_PIN);
+ 246:	95 b1       	in	r25, 0x05	; 5
+ 248:	97 7f       	andi	r25, 0xF7	; 247
+ 24a:	95 b9       	out	0x05, r25	; 5
+    }
+
+    if ((pattern & 0x01U) != 0U)
+ 24c:	80 ff       	sbrs	r24, 0
+ 24e:	04 c0       	rjmp	.+8      	; 0x258 <led_show_slot+0x42>
+    {
+        POS_LED_B_PORT |= (1U << POS_LED_B_PIN);
+ 250:	85 b1       	in	r24, 0x05	; 5
+ 252:	80 61       	ori	r24, 0x10	; 16
+ 254:	85 b9       	out	0x05, r24	; 5
+ 256:	08 95       	ret
+    }
+    else
+    {
+        POS_LED_B_PORT &= ~(1U << POS_LED_B_PIN);
+ 258:	85 b1       	in	r24, 0x05	; 5
+ 25a:	8f 7e       	andi	r24, 0xEF	; 239
+ 25c:	85 b9       	out	0x05, r24	; 5
+ 25e:	08 95       	ret
+
+00000260 <save_selected_slot>:
+    }
+}
+
+static void save_selected_slot(void)
+{
+    eeprom_driver_save_pose(g_selectedSlot, &g_currentPose);
+ 260:	60 e0       	ldi	r22, 0x00	; 0
+ 262:	71 e0       	ldi	r23, 0x01	; 1
+ 264:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <g_selectedSlot>
+ 268:	0e 94 c2 00 	call	0x184	; 0x184 <eeprom_driver_save_pose>
+ 26c:	08 95       	ret
+
+0000026e <apply_pose>:
+    eeprom_driver_load_pose(g_selectedSlot, &pose);
+    apply_pose(&pose);
+}
+
+static void apply_pose(const pose_t *pose)
+{
+ 26e:	0f 93       	push	r16
+ 270:	1f 93       	push	r17
+ 272:	cf 93       	push	r28
+ 274:	8c 01       	movw	r16, r24
+    for (uint8_t i = 0U; i < SERVO_COUNT; i++)
+ 276:	c0 e0       	ldi	r28, 0x00	; 0
+ 278:	12 c0       	rjmp	.+36     	; 0x29e <apply_pose+0x30>
+    {
+        g_currentPose.servo_us[i] = pose->servo_us[i];
+ 27a:	8c 2f       	mov	r24, r28
+ 27c:	90 e0       	ldi	r25, 0x00	; 0
+ 27e:	88 0f       	add	r24, r24
+ 280:	99 1f       	adc	r25, r25
+ 282:	f8 01       	movw	r30, r16
+ 284:	e8 0f       	add	r30, r24
+ 286:	f9 1f       	adc	r31, r25
+ 288:	60 81       	ld	r22, Z
+ 28a:	71 81       	ldd	r23, Z+1	; 0x01
+ 28c:	fc 01       	movw	r30, r24
+ 28e:	e0 50       	subi	r30, 0x00	; 0
+ 290:	ff 4f       	sbci	r31, 0xFF	; 255
+ 292:	71 83       	std	Z+1, r23	; 0x01
+ 294:	60 83       	st	Z, r22
+        servo_set_us(i, g_currentPose.servo_us[i]);
+ 296:	8c 2f       	mov	r24, r28
+ 298:	0e 94 65 03 	call	0x6ca	; 0x6ca <servo_set_us>
+    apply_pose(&pose);
+}
+
+static void apply_pose(const pose_t *pose)
+{
+    for (uint8_t i = 0U; i < SERVO_COUNT; i++)
+ 29c:	cf 5f       	subi	r28, 0xFF	; 255
+ 29e:	c4 30       	cpi	r28, 0x04	; 4
+ 2a0:	60 f3       	brcs	.-40     	; 0x27a <apply_pose+0xc>
+    {
+        g_currentPose.servo_us[i] = pose->servo_us[i];
+        servo_set_us(i, g_currentPose.servo_us[i]);
+    }
+}
+ 2a2:	cf 91       	pop	r28
+ 2a4:	1f 91       	pop	r17
+ 2a6:	0f 91       	pop	r16
+ 2a8:	08 95       	ret
+
+000002aa <load_selected_slot>:
+{
+    eeprom_driver_save_pose(g_selectedSlot, &g_currentPose);
+}
+
+static void load_selected_slot(void)
+{
+ 2aa:	cf 93       	push	r28
+ 2ac:	df 93       	push	r29
+ 2ae:	cd b7       	in	r28, 0x3d	; 61
+ 2b0:	de b7       	in	r29, 0x3e	; 62
+ 2b2:	28 97       	sbiw	r28, 0x08	; 8
+ 2b4:	0f b6       	in	r0, 0x3f	; 63
+ 2b6:	f8 94       	cli
+ 2b8:	de bf       	out	0x3e, r29	; 62
+ 2ba:	0f be       	out	0x3f, r0	; 63
+ 2bc:	cd bf       	out	0x3d, r28	; 61
+    pose_t pose;
+
+    eeprom_driver_load_pose(g_selectedSlot, &pose);
+ 2be:	be 01       	movw	r22, r28
+ 2c0:	6f 5f       	subi	r22, 0xFF	; 255
+ 2c2:	7f 4f       	sbci	r23, 0xFF	; 255
+ 2c4:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <g_selectedSlot>
+ 2c8:	0e 94 d8 00 	call	0x1b0	; 0x1b0 <eeprom_driver_load_pose>
+    apply_pose(&pose);
+ 2cc:	ce 01       	movw	r24, r28
+ 2ce:	01 96       	adiw	r24, 0x01	; 1
+ 2d0:	0e 94 37 01 	call	0x26e	; 0x26e <apply_pose>
+}
+ 2d4:	28 96       	adiw	r28, 0x08	; 8
+ 2d6:	0f b6       	in	r0, 0x3f	; 63
+ 2d8:	f8 94       	cli
+ 2da:	de bf       	out	0x3e, r29	; 62
+ 2dc:	0f be       	out	0x3f, r0	; 63
+ 2de:	cd bf       	out	0x3d, r28	; 61
+ 2e0:	df 91       	pop	r29
+ 2e2:	cf 91       	pop	r28
+ 2e4:	08 95       	ret
+
+000002e6 <handle_buttons>:
+
+    led_show_slot(g_selectedSlot, showSlot);
+}
+
+static void handle_buttons(void)
+{
+ 2e6:	cf 93       	push	r28
+ 2e8:	df 93       	push	r29
+    const uint16_t now = servo_millis();
+ 2ea:	0e 94 ce 03 	call	0x79c	; 0x79c <servo_millis>
+ 2ee:	ec 01       	movw	r28, r24
+
+    if (buttons_mode_pressed(now))
+ 2f0:	0e 94 9d 00 	call	0x13a	; 0x13a <buttons_mode_pressed>
+ 2f4:	88 23       	and	r24, r24
+ 2f6:	b1 f0       	breq	.+44     	; 0x324 <handle_buttons+0x3e>
+    {
+        g_mode = (system_mode_t)(((uint8_t)g_mode + 1U) % 3U);
+ 2f8:	40 91 3d 01 	lds	r20, 0x013D	; 0x80013d <g_mode>
+ 2fc:	50 e0       	ldi	r21, 0x00	; 0
+ 2fe:	4f 5f       	subi	r20, 0xFF	; 255
+ 300:	5f 4f       	sbci	r21, 0xFF	; 255
+ 302:	9a 01       	movw	r18, r20
+ 304:	ab ea       	ldi	r26, 0xAB	; 171
+ 306:	ba ea       	ldi	r27, 0xAA	; 170
+ 308:	0e 94 6e 04 	call	0x8dc	; 0x8dc <__umulhisi3>
+ 30c:	96 95       	lsr	r25
+ 30e:	87 95       	ror	r24
+ 310:	9c 01       	movw	r18, r24
+ 312:	22 0f       	add	r18, r18
+ 314:	33 1f       	adc	r19, r19
+ 316:	82 0f       	add	r24, r18
+ 318:	93 1f       	adc	r25, r19
+ 31a:	9a 01       	movw	r18, r20
+ 31c:	28 1b       	sub	r18, r24
+ 31e:	39 0b       	sbc	r19, r25
+ 320:	20 93 3d 01 	sts	0x013D, r18	; 0x80013d <g_mode>
+    }
+
+    if (buttons_slot_pressed(now))
+ 324:	ce 01       	movw	r24, r28
+ 326:	0e 94 af 00 	call	0x15e	; 0x15e <buttons_slot_pressed>
+ 32a:	88 23       	and	r24, r24
+ 32c:	39 f0       	breq	.+14     	; 0x33c <handle_buttons+0x56>
+    {
+        g_selectedSlot = (uint8_t)((g_selectedSlot + 1U) % EEPROM_SLOT_COUNT);
+ 32e:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <g_selectedSlot>
+ 332:	90 e0       	ldi	r25, 0x00	; 0
+ 334:	01 96       	adiw	r24, 0x01	; 1
+ 336:	83 70       	andi	r24, 0x03	; 3
+ 338:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <g_selectedSlot>
+    }
+
+    if (buttons_save_pressed(now) && (g_mode != MODE_EEPROM))
+ 33c:	ce 01       	movw	r24, r28
+ 33e:	0e 94 a6 00 	call	0x14c	; 0x14c <buttons_save_pressed>
+ 342:	88 23       	and	r24, r24
+ 344:	31 f0       	breq	.+12     	; 0x352 <handle_buttons+0x6c>
+ 346:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <g_mode>
+ 34a:	82 30       	cpi	r24, 0x02	; 2
+ 34c:	11 f0       	breq	.+4      	; 0x352 <handle_buttons+0x6c>
+    {
+        save_selected_slot();
+ 34e:	0e 94 30 01 	call	0x260	; 0x260 <save_selected_slot>
+    }
+
+    if (buttons_play_pressed(now) && (g_mode == MODE_EEPROM))
+ 352:	ce 01       	movw	r24, r28
+ 354:	0e 94 b8 00 	call	0x170	; 0x170 <buttons_play_pressed>
+ 358:	88 23       	and	r24, r24
+ 35a:	31 f0       	breq	.+12     	; 0x368 <handle_buttons+0x82>
+ 35c:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <g_mode>
+ 360:	82 30       	cpi	r24, 0x02	; 2
+ 362:	11 f4       	brne	.+4      	; 0x368 <handle_buttons+0x82>
+    {
+        load_selected_slot();
+ 364:	0e 94 55 01 	call	0x2aa	; 0x2aa <load_selected_slot>
+    }
+}
+ 368:	df 91       	pop	r29
+ 36a:	cf 91       	pop	r28
+ 36c:	08 95       	ret
+
+0000036e <parse_pose_command>:
+        servo_set_us(i, g_currentPose.servo_us[i]);
+    }
+}
+
+static bool parse_pose_command(const char *line, pose_t *pose)
+{
+ 36e:	cf 92       	push	r12
+ 370:	df 92       	push	r13
+ 372:	ff 92       	push	r15
+ 374:	0f 93       	push	r16
+ 376:	1f 93       	push	r17
+ 378:	cf 93       	push	r28
+ 37a:	df 93       	push	r29
+ 37c:	cd b7       	in	r28, 0x3d	; 61
+ 37e:	de b7       	in	r29, 0x3e	; 62
+ 380:	e2 97       	sbiw	r28, 0x32	; 50
+ 382:	0f b6       	in	r0, 0x3f	; 63
+ 384:	f8 94       	cli
+ 386:	de bf       	out	0x3e, r29	; 62
+ 388:	0f be       	out	0x3f, r0	; 63
+ 38a:	cd bf       	out	0x3d, r28	; 61
+    char *values;
+    char *token;
+    char *context;
+    uint8_t index = 0U;
+
+    if ((pose == 0) || (strncmp(line, "POSE ", 5U) != 0))
+ 38c:	61 15       	cp	r22, r1
+ 38e:	71 05       	cpc	r23, r1
+ 390:	f1 f1       	breq	.+124    	; 0x40e <__EEPROM_REGION_LENGTH__+0xe>
+ 392:	6b 01       	movw	r12, r22
+ 394:	8c 01       	movw	r16, r24
+ 396:	45 e0       	ldi	r20, 0x05	; 5
+ 398:	50 e0       	ldi	r21, 0x00	; 0
+ 39a:	65 e1       	ldi	r22, 0x15	; 21
+ 39c:	71 e0       	ldi	r23, 0x01	; 1
+ 39e:	0e 94 9b 04 	call	0x936	; 0x936 <strncmp>
+ 3a2:	89 2b       	or	r24, r25
+ 3a4:	b1 f5       	brne	.+108    	; 0x412 <__EEPROM_REGION_LENGTH__+0x12>
+    {
+        return false;
+    }
+
+    strncpy(buffer, line, sizeof(buffer));
+ 3a6:	40 e3       	ldi	r20, 0x30	; 48
+ 3a8:	50 e0       	ldi	r21, 0x00	; 0
+ 3aa:	b8 01       	movw	r22, r16
+ 3ac:	ce 01       	movw	r24, r28
+ 3ae:	01 96       	adiw	r24, 0x01	; 1
+ 3b0:	0e 94 a9 04 	call	0x952	; 0x952 <strncpy>
+    buffer[sizeof(buffer) - 1U] = '\0';
+ 3b4:	18 aa       	std	Y+48, r1	; 0x30
+    values = &buffer[5];
+
+    token = strtok_r(values, ",", &context);
+ 3b6:	ae 01       	movw	r20, r28
+ 3b8:	4f 5c       	subi	r20, 0xCF	; 207
+ 3ba:	5f 4f       	sbci	r21, 0xFF	; 255
+ 3bc:	6b e1       	ldi	r22, 0x1B	; 27
+ 3be:	71 e0       	ldi	r23, 0x01	; 1
+ 3c0:	ce 01       	movw	r24, r28
+ 3c2:	06 96       	adiw	r24, 0x06	; 6
+ 3c4:	0e 94 b8 04 	call	0x970	; 0x970 <strtok_r>
+{
+    char buffer[UART_LINE_BUFFER_SIZE];
+    char *values;
+    char *token;
+    char *context;
+    uint8_t index = 0U;
+ 3c8:	f1 2c       	mov	r15, r1
+    strncpy(buffer, line, sizeof(buffer));
+    buffer[sizeof(buffer) - 1U] = '\0';
+    values = &buffer[5];
+
+    token = strtok_r(values, ",", &context);
+    while ((token != 0) && (index < SERVO_COUNT))
+ 3ca:	15 c0       	rjmp	.+42     	; 0x3f6 <parse_pose_command+0x88>
+    {
+        pose->servo_us[index] = (uint16_t)atoi(token);
+ 3cc:	0f 2d       	mov	r16, r15
+ 3ce:	10 e0       	ldi	r17, 0x00	; 0
+ 3d0:	0e 94 7d 04 	call	0x8fa	; 0x8fa <atoi>
+ 3d4:	00 0f       	add	r16, r16
+ 3d6:	11 1f       	adc	r17, r17
+ 3d8:	f6 01       	movw	r30, r12
+ 3da:	e0 0f       	add	r30, r16
+ 3dc:	f1 1f       	adc	r31, r17
+ 3de:	91 83       	std	Z+1, r25	; 0x01
+ 3e0:	80 83       	st	Z, r24
+        index++;
+ 3e2:	f3 94       	inc	r15
+        token = strtok_r(0, ",", &context);
+ 3e4:	ae 01       	movw	r20, r28
+ 3e6:	4f 5c       	subi	r20, 0xCF	; 207
+ 3e8:	5f 4f       	sbci	r21, 0xFF	; 255
+ 3ea:	6b e1       	ldi	r22, 0x1B	; 27
+ 3ec:	71 e0       	ldi	r23, 0x01	; 1
+ 3ee:	80 e0       	ldi	r24, 0x00	; 0
+ 3f0:	90 e0       	ldi	r25, 0x00	; 0
+ 3f2:	0e 94 b8 04 	call	0x970	; 0x970 <strtok_r>
+    strncpy(buffer, line, sizeof(buffer));
+    buffer[sizeof(buffer) - 1U] = '\0';
+    values = &buffer[5];
+
+    token = strtok_r(values, ",", &context);
+    while ((token != 0) && (index < SERVO_COUNT))
+ 3f6:	00 97       	sbiw	r24, 0x00	; 0
+ 3f8:	19 f0       	breq	.+6      	; 0x400 <__EEPROM_REGION_LENGTH__>
+ 3fa:	23 e0       	ldi	r18, 0x03	; 3
+ 3fc:	2f 15       	cp	r18, r15
+ 3fe:	30 f7       	brcc	.-52     	; 0x3cc <parse_pose_command+0x5e>
+        pose->servo_us[index] = (uint16_t)atoi(token);
+        index++;
+        token = strtok_r(0, ",", &context);
+    }
+
+    if ((index != SERVO_COUNT) || (token != 0))
+ 400:	24 e0       	ldi	r18, 0x04	; 4
+ 402:	f2 12       	cpse	r15, r18
+ 404:	08 c0       	rjmp	.+16     	; 0x416 <__EEPROM_REGION_LENGTH__+0x16>
+ 406:	89 2b       	or	r24, r25
+ 408:	41 f0       	breq	.+16     	; 0x41a <__EEPROM_REGION_LENGTH__+0x1a>
+    {
+        return false;
+ 40a:	80 e0       	ldi	r24, 0x00	; 0
+ 40c:	07 c0       	rjmp	.+14     	; 0x41c <__EEPROM_REGION_LENGTH__+0x1c>
+    char *context;
+    uint8_t index = 0U;
+
+    if ((pose == 0) || (strncmp(line, "POSE ", 5U) != 0))
+    {
+        return false;
+ 40e:	80 e0       	ldi	r24, 0x00	; 0
+ 410:	05 c0       	rjmp	.+10     	; 0x41c <__EEPROM_REGION_LENGTH__+0x1c>
+ 412:	80 e0       	ldi	r24, 0x00	; 0
+ 414:	03 c0       	rjmp	.+6      	; 0x41c <__EEPROM_REGION_LENGTH__+0x1c>
+        token = strtok_r(0, ",", &context);
+    }
+
+    if ((index != SERVO_COUNT) || (token != 0))
+    {
+        return false;
+ 416:	80 e0       	ldi	r24, 0x00	; 0
+ 418:	01 c0       	rjmp	.+2      	; 0x41c <__EEPROM_REGION_LENGTH__+0x1c>
+    }
+
+    return true;
+ 41a:	81 e0       	ldi	r24, 0x01	; 1
+}
+ 41c:	e2 96       	adiw	r28, 0x32	; 50
+ 41e:	0f b6       	in	r0, 0x3f	; 63
+ 420:	f8 94       	cli
+ 422:	de bf       	out	0x3e, r29	; 62
+ 424:	0f be       	out	0x3f, r0	; 63
+ 426:	cd bf       	out	0x3d, r28	; 61
+ 428:	df 91       	pop	r29
+ 42a:	cf 91       	pop	r28
+ 42c:	1f 91       	pop	r17
+ 42e:	0f 91       	pop	r16
+ 430:	ff 90       	pop	r15
+ 432:	df 90       	pop	r13
+ 434:	cf 90       	pop	r12
+ 436:	08 95       	ret
+
+00000438 <handle_uart>:
+        }
+    }
+}
+
+static void handle_uart(void)
+{
+ 438:	cf 93       	push	r28
+ 43a:	df 93       	push	r29
+ 43c:	cd b7       	in	r28, 0x3d	; 61
+ 43e:	de b7       	in	r29, 0x3e	; 62
+ 440:	e8 97       	sbiw	r28, 0x38	; 56
+ 442:	0f b6       	in	r0, 0x3f	; 63
+ 444:	f8 94       	cli
+ 446:	de bf       	out	0x3e, r29	; 62
+ 448:	0f be       	out	0x3f, r0	; 63
+ 44a:	cd bf       	out	0x3d, r28	; 61
+    char line[UART_LINE_BUFFER_SIZE];
+    pose_t pose;
+
+    if (!uart_read_line(line, sizeof(line)))
+ 44c:	60 e3       	ldi	r22, 0x30	; 48
+ 44e:	ce 01       	movw	r24, r28
+ 450:	01 96       	adiw	r24, 0x01	; 1
+ 452:	0e 94 26 04 	call	0x84c	; 0x84c <uart_read_line>
+ 456:	88 23       	and	r24, r24
+ 458:	f9 f0       	breq	.+62     	; 0x498 <handle_uart+0x60>
+    {
+        return;
+    }
+
+    if (g_mode != MODE_UART)
+ 45a:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <g_mode>
+ 45e:	81 30       	cpi	r24, 0x01	; 1
+ 460:	29 f0       	breq	.+10     	; 0x46c <handle_uart+0x34>
+    {
+        uart_send_string("IGNORED\r\n");
+ 462:	8d e1       	ldi	r24, 0x1D	; 29
+ 464:	91 e0       	ldi	r25, 0x01	; 1
+ 466:	0e 94 19 04 	call	0x832	; 0x832 <uart_send_string>
+        return;
+ 46a:	16 c0       	rjmp	.+44     	; 0x498 <handle_uart+0x60>
+    }
+
+    if (!parse_pose_command(line, &pose))
+ 46c:	be 01       	movw	r22, r28
+ 46e:	6f 5c       	subi	r22, 0xCF	; 207
+ 470:	7f 4f       	sbci	r23, 0xFF	; 255
+ 472:	ce 01       	movw	r24, r28
+ 474:	01 96       	adiw	r24, 0x01	; 1
+ 476:	0e 94 b7 01 	call	0x36e	; 0x36e <parse_pose_command>
+ 47a:	81 11       	cpse	r24, r1
+ 47c:	05 c0       	rjmp	.+10     	; 0x488 <handle_uart+0x50>
+    {
+        uart_send_string("ERR\r\n");
+ 47e:	87 e2       	ldi	r24, 0x27	; 39
+ 480:	91 e0       	ldi	r25, 0x01	; 1
+ 482:	0e 94 19 04 	call	0x832	; 0x832 <uart_send_string>
+        return;
+ 486:	08 c0       	rjmp	.+16     	; 0x498 <handle_uart+0x60>
+    }
+
+    apply_pose(&pose);
+ 488:	ce 01       	movw	r24, r28
+ 48a:	c1 96       	adiw	r24, 0x31	; 49
+ 48c:	0e 94 37 01 	call	0x26e	; 0x26e <apply_pose>
+    uart_send_string("OK\r\n");
+ 490:	8d e2       	ldi	r24, 0x2D	; 45
+ 492:	91 e0       	ldi	r25, 0x01	; 1
+ 494:	0e 94 19 04 	call	0x832	; 0x832 <uart_send_string>
+}
+ 498:	e8 96       	adiw	r28, 0x38	; 56
+ 49a:	0f b6       	in	r0, 0x3f	; 63
+ 49c:	f8 94       	cli
+ 49e:	de bf       	out	0x3e, r29	; 62
+ 4a0:	0f be       	out	0x3f, r0	; 63
+ 4a2:	cd bf       	out	0x3d, r28	; 61
+ 4a4:	df 91       	pop	r29
+ 4a6:	cf 91       	pop	r28
+ 4a8:	08 95       	ret
+
+000004aa <update_leds>:
+    servo_set_us(0U, g_currentPose.servo_us[0]);
+}
+
+static void update_leds(void)
+{
+    const uint16_t now = servo_millis();
+ 4aa:	0e 94 ce 03 	call	0x79c	; 0x79c <servo_millis>
+    bool showSlot = true;
+
+    if ((uint16_t)(now - g_lastBlinkMs) >= BLINK_INTERVAL_MS)
+ 4ae:	20 91 3a 01 	lds	r18, 0x013A	; 0x80013a <g_lastBlinkMs>
+ 4b2:	30 91 3b 01 	lds	r19, 0x013B	; 0x80013b <g_lastBlinkMs+0x1>
+ 4b6:	ac 01       	movw	r20, r24
+ 4b8:	42 1b       	sub	r20, r18
+ 4ba:	53 0b       	sbc	r21, r19
+ 4bc:	9a 01       	movw	r18, r20
+ 4be:	24 3f       	cpi	r18, 0xF4	; 244
+ 4c0:	31 40       	sbci	r19, 0x01	; 1
+ 4c2:	50 f0       	brcs	.+20     	; 0x4d8 <update_leds+0x2e>
+    {
+        g_lastBlinkMs = now;
+ 4c4:	90 93 3b 01 	sts	0x013B, r25	; 0x80013b <g_lastBlinkMs+0x1>
+ 4c8:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <g_lastBlinkMs>
+        g_blinkState = !g_blinkState;
+ 4cc:	90 91 08 01 	lds	r25, 0x0108	; 0x800108 <g_blinkState>
+ 4d0:	81 e0       	ldi	r24, 0x01	; 1
+ 4d2:	89 27       	eor	r24, r25
+ 4d4:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <g_blinkState>
+    }
+
+    if (g_mode == MODE_MANUAL)
+ 4d8:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <g_mode>
+ 4dc:	81 11       	cpse	r24, r1
+ 4de:	05 c0       	rjmp	.+10     	; 0x4ea <update_leds+0x40>
+    {
+        led_set_mode_indicator(false);
+ 4e0:	0e 94 01 01 	call	0x202	; 0x202 <led_set_mode_indicator>
+        showSlot = g_blinkState;
+ 4e4:	60 91 08 01 	lds	r22, 0x0108	; 0x800108 <g_blinkState>
+ 4e8:	0b c0       	rjmp	.+22     	; 0x500 <update_leds+0x56>
+    }
+    else if (g_mode == MODE_UART)
+ 4ea:	81 30       	cpi	r24, 0x01	; 1
+ 4ec:	29 f4       	brne	.+10     	; 0x4f8 <update_leds+0x4e>
+    {
+        led_set_mode_indicator(true);
+ 4ee:	0e 94 01 01 	call	0x202	; 0x202 <led_set_mode_indicator>
+        showSlot = g_blinkState;
+ 4f2:	60 91 08 01 	lds	r22, 0x0108	; 0x800108 <g_blinkState>
+ 4f6:	04 c0       	rjmp	.+8      	; 0x500 <update_leds+0x56>
+    }
+    else
+    {
+        led_set_mode_indicator(true);
+ 4f8:	81 e0       	ldi	r24, 0x01	; 1
+ 4fa:	0e 94 01 01 	call	0x202	; 0x202 <led_set_mode_indicator>
+        showSlot = true;
+ 4fe:	61 e0       	ldi	r22, 0x01	; 1
+    }
+
+    led_show_slot(g_selectedSlot, showSlot);
+ 500:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <g_selectedSlot>
+ 504:	0e 94 0b 01 	call	0x216	; 0x216 <led_show_slot>
+ 508:	08 95       	ret
+
+0000050a <update_manual_servos>:
+    apply_pose(&pose);
+    uart_send_string("OK\r\n");
+}
+
+static void update_manual_servos(void)
+{
+ 50a:	cf 93       	push	r28
+ 50c:	df 93       	push	r29
+    g_currentPose.servo_us[3] = servo_map_adc_to_us(adc_read(0U));
+ 50e:	80 e0       	ldi	r24, 0x00	; 0
+ 510:	0e 94 5a 00 	call	0xb4	; 0xb4 <adc_read>
+ 514:	0e 94 bf 03 	call	0x77e	; 0x77e <servo_map_adc_to_us>
+ 518:	c0 e0       	ldi	r28, 0x00	; 0
+ 51a:	d1 e0       	ldi	r29, 0x01	; 1
+ 51c:	9f 83       	std	Y+7, r25	; 0x07
+ 51e:	8e 83       	std	Y+6, r24	; 0x06
+    servo_set_us(3U, g_currentPose.servo_us[3]);
+ 520:	bc 01       	movw	r22, r24
+ 522:	83 e0       	ldi	r24, 0x03	; 3
+ 524:	0e 94 65 03 	call	0x6ca	; 0x6ca <servo_set_us>
+
+    g_currentPose.servo_us[2] = servo_map_adc_to_us(adc_read(1U));
+ 528:	81 e0       	ldi	r24, 0x01	; 1
+ 52a:	0e 94 5a 00 	call	0xb4	; 0xb4 <adc_read>
+ 52e:	0e 94 bf 03 	call	0x77e	; 0x77e <servo_map_adc_to_us>
+ 532:	9d 83       	std	Y+5, r25	; 0x05
+ 534:	8c 83       	std	Y+4, r24	; 0x04
+    servo_set_us(2U, g_currentPose.servo_us[2]);
+ 536:	bc 01       	movw	r22, r24
+ 538:	82 e0       	ldi	r24, 0x02	; 2
+ 53a:	0e 94 65 03 	call	0x6ca	; 0x6ca <servo_set_us>
+
+    g_currentPose.servo_us[1] = servo_map_adc_to_us(adc_read(2U));
+ 53e:	82 e0       	ldi	r24, 0x02	; 2
+ 540:	0e 94 5a 00 	call	0xb4	; 0xb4 <adc_read>
+ 544:	0e 94 bf 03 	call	0x77e	; 0x77e <servo_map_adc_to_us>
+ 548:	9b 83       	std	Y+3, r25	; 0x03
+ 54a:	8a 83       	std	Y+2, r24	; 0x02
+    servo_set_us(1U, g_currentPose.servo_us[1]);
+ 54c:	bc 01       	movw	r22, r24
+ 54e:	81 e0       	ldi	r24, 0x01	; 1
+ 550:	0e 94 65 03 	call	0x6ca	; 0x6ca <servo_set_us>
+
+    g_currentPose.servo_us[0] = servo_map_adc_to_us(adc_read(3U));
+ 554:	83 e0       	ldi	r24, 0x03	; 3
+ 556:	0e 94 5a 00 	call	0xb4	; 0xb4 <adc_read>
+ 55a:	0e 94 bf 03 	call	0x77e	; 0x77e <servo_map_adc_to_us>
+ 55e:	99 83       	std	Y+1, r25	; 0x01
+ 560:	88 83       	st	Y, r24
+    servo_set_us(0U, g_currentPose.servo_us[0]);
+ 562:	bc 01       	movw	r22, r24
+ 564:	80 e0       	ldi	r24, 0x00	; 0
+ 566:	0e 94 65 03 	call	0x6ca	; 0x6ca <servo_set_us>
+}
+ 56a:	df 91       	pop	r29
+ 56c:	cf 91       	pop	r28
+ 56e:	08 95       	ret
+
+00000570 <main>:
+static uint16_t g_lastBlinkMs = 0U;
+static pose_t g_currentPose = {{1500U, 1500U, 1500U, 1500U}};
+
+int main(void)
+{
+    adc_init();
+ 570:	0e 94 53 00 	call	0xa6	; 0xa6 <adc_init>
+    buttons_init();
+ 574:	0e 94 84 00 	call	0x108	; 0x108 <buttons_init>
+    eeprom_driver_init();
+ 578:	0e 94 c1 00 	call	0x182	; 0x182 <eeprom_driver_init>
+    led_init();
+ 57c:	0e 94 ee 00 	call	0x1dc	; 0x1dc <led_init>
+    servo_init();
+ 580:	0e 94 91 03 	call	0x722	; 0x722 <servo_init>
+    uart_init(103U);
+ 584:	87 e6       	ldi	r24, 0x67	; 103
+ 586:	90 e0       	ldi	r25, 0x00	; 0
+ 588:	0e 94 0e 04 	call	0x81c	; 0x81c <uart_init>
+
+    sei();
+ 58c:	78 94       	sei
+
+    while (1)
+    {
+        handle_buttons();
+ 58e:	0e 94 73 01 	call	0x2e6	; 0x2e6 <handle_buttons>
+        handle_uart();
+ 592:	0e 94 1c 02 	call	0x438	; 0x438 <handle_uart>
+        update_leds();
+ 596:	0e 94 55 02 	call	0x4aa	; 0x4aa <update_leds>
+
+        if (g_mode == MODE_MANUAL)
+ 59a:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <g_mode>
+ 59e:	81 11       	cpse	r24, r1
+ 5a0:	f6 cf       	rjmp	.-20     	; 0x58e <main+0x1e>
+        {
+            update_manual_servos();
+ 5a2:	0e 94 85 02 	call	0x50a	; 0x50a <update_manual_servos>
+ 5a6:	f3 cf       	rjmp	.-26     	; 0x58e <main+0x1e>
+
+000005a8 <apply_servo_outputs_high>:
+    return snapshot;
+}
+
+static void apply_servo_outputs_high(void)
+{
+    SERVO0_PORT |= (1U << SERVO0_PIN);
+ 5a8:	8b b1       	in	r24, 0x0b	; 11
+ 5aa:	84 60       	ori	r24, 0x04	; 4
+ 5ac:	8b b9       	out	0x0b, r24	; 11
+    SERVO1_PORT |= (1U << SERVO1_PIN);
+ 5ae:	8b b1       	in	r24, 0x0b	; 11
+ 5b0:	88 60       	ori	r24, 0x08	; 8
+ 5b2:	8b b9       	out	0x0b, r24	; 11
+    SERVO2_PORT |= (1U << SERVO2_PIN);
+ 5b4:	8b b1       	in	r24, 0x0b	; 11
+ 5b6:	80 61       	ori	r24, 0x10	; 16
+ 5b8:	8b b9       	out	0x0b, r24	; 11
+    SERVO3_PORT |= (1U << SERVO3_PIN);
+ 5ba:	8b b1       	in	r24, 0x0b	; 11
+ 5bc:	80 62       	ori	r24, 0x20	; 32
+ 5be:	8b b9       	out	0x0b, r24	; 11
+ 5c0:	08 95       	ret
+
+000005c2 <clear_servo_output>:
+}
+
+static void clear_servo_output(uint8_t servoIndex)
+{
+    switch (servoIndex)
+ 5c2:	81 30       	cpi	r24, 0x01	; 1
+ 5c4:	51 f0       	breq	.+20     	; 0x5da <clear_servo_output+0x18>
+ 5c6:	28 f0       	brcs	.+10     	; 0x5d2 <clear_servo_output+0x10>
+ 5c8:	82 30       	cpi	r24, 0x02	; 2
+ 5ca:	59 f0       	breq	.+22     	; 0x5e2 <clear_servo_output+0x20>
+ 5cc:	83 30       	cpi	r24, 0x03	; 3
+ 5ce:	69 f0       	breq	.+26     	; 0x5ea <clear_servo_output+0x28>
+ 5d0:	08 95       	ret
+    {
+        case 0:
+            SERVO0_PORT &= ~(1U << SERVO0_PIN);
+ 5d2:	8b b1       	in	r24, 0x0b	; 11
+ 5d4:	8b 7f       	andi	r24, 0xFB	; 251
+ 5d6:	8b b9       	out	0x0b, r24	; 11
+            break;
+ 5d8:	08 95       	ret
+        case 1:
+            SERVO1_PORT &= ~(1U << SERVO1_PIN);
+ 5da:	8b b1       	in	r24, 0x0b	; 11
+ 5dc:	87 7f       	andi	r24, 0xF7	; 247
+ 5de:	8b b9       	out	0x0b, r24	; 11
+            break;
+ 5e0:	08 95       	ret
+        case 2:
+            SERVO2_PORT &= ~(1U << SERVO2_PIN);
+ 5e2:	8b b1       	in	r24, 0x0b	; 11
+ 5e4:	8f 7e       	andi	r24, 0xEF	; 239
+ 5e6:	8b b9       	out	0x0b, r24	; 11
+            break;
+ 5e8:	08 95       	ret
+        case 3:
+            SERVO3_PORT &= ~(1U << SERVO3_PIN);
+ 5ea:	8b b1       	in	r24, 0x0b	; 11
+ 5ec:	8f 7d       	andi	r24, 0xDF	; 223
+ 5ee:	8b b9       	out	0x0b, r24	; 11
+ 5f0:	08 95       	ret
+
+000005f2 <__vector_14>:
+
+static void apply_servo_outputs_high(void);
+static void clear_servo_output(uint8_t servoIndex);
+
+ISR(TIMER0_COMPA_vect)
+{
+ 5f2:	1f 92       	push	r1
+ 5f4:	0f 92       	push	r0
+ 5f6:	0f b6       	in	r0, 0x3f	; 63
+ 5f8:	0f 92       	push	r0
+ 5fa:	11 24       	eor	r1, r1
+ 5fc:	2f 93       	push	r18
+ 5fe:	3f 93       	push	r19
+ 600:	4f 93       	push	r20
+ 602:	5f 93       	push	r21
+ 604:	6f 93       	push	r22
+ 606:	7f 93       	push	r23
+ 608:	8f 93       	push	r24
+ 60a:	9f 93       	push	r25
+ 60c:	af 93       	push	r26
+ 60e:	bf 93       	push	r27
+ 610:	cf 93       	push	r28
+ 612:	ef 93       	push	r30
+ 614:	ff 93       	push	r31
+    static uint16_t frameTick = 0U;
+
+    frameTick++;
+ 616:	40 91 3e 01 	lds	r20, 0x013E	; 0x80013e <frameTick.1621>
+ 61a:	50 91 3f 01 	lds	r21, 0x013F	; 0x80013f <frameTick.1621+0x1>
+ 61e:	4f 5f       	subi	r20, 0xFF	; 255
+ 620:	5f 4f       	sbci	r21, 0xFF	; 255
+ 622:	50 93 3f 01 	sts	0x013F, r21	; 0x80013f <frameTick.1621+0x1>
+ 626:	40 93 3e 01 	sts	0x013E, r20	; 0x80013e <frameTick.1621>
+    if ((frameTick % 20U) == 0U)
+ 62a:	9a 01       	movw	r18, r20
+ 62c:	ad ec       	ldi	r26, 0xCD	; 205
+ 62e:	bc ec       	ldi	r27, 0xCC	; 204
+ 630:	0e 94 6e 04 	call	0x8dc	; 0x8dc <__umulhisi3>
+ 634:	92 95       	swap	r25
+ 636:	82 95       	swap	r24
+ 638:	8f 70       	andi	r24, 0x0F	; 15
+ 63a:	89 27       	eor	r24, r25
+ 63c:	9f 70       	andi	r25, 0x0F	; 15
+ 63e:	89 27       	eor	r24, r25
+ 640:	64 e1       	ldi	r22, 0x14	; 20
+ 642:	68 9f       	mul	r22, r24
+ 644:	90 01       	movw	r18, r0
+ 646:	69 9f       	mul	r22, r25
+ 648:	30 0d       	add	r19, r0
+ 64a:	11 24       	eor	r1, r1
+ 64c:	42 17       	cp	r20, r18
+ 64e:	53 07       	cpc	r21, r19
+ 650:	49 f4       	brne	.+18     	; 0x664 <__vector_14+0x72>
+    {
+        g_millis++;
+ 652:	80 91 40 01 	lds	r24, 0x0140	; 0x800140 <g_millis>
+ 656:	90 91 41 01 	lds	r25, 0x0141	; 0x800141 <g_millis+0x1>
+ 65a:	01 96       	adiw	r24, 0x01	; 1
+ 65c:	90 93 41 01 	sts	0x0141, r25	; 0x800141 <g_millis+0x1>
+ 660:	80 93 40 01 	sts	0x0140, r24	; 0x800140 <g_millis>
+    }
+
+    if (frameTick >= SERVO_FRAME_TICKS)
+ 664:	40 39       	cpi	r20, 0x90	; 144
+ 666:	51 40       	sbci	r21, 0x01	; 1
+ 668:	d8 f0       	brcs	.+54     	; 0x6a0 <__vector_14+0xae>
+    {
+        frameTick = 0U;
+ 66a:	10 92 3f 01 	sts	0x013F, r1	; 0x80013f <frameTick.1621+0x1>
+ 66e:	10 92 3e 01 	sts	0x013E, r1	; 0x80013e <frameTick.1621>
+        apply_servo_outputs_high();
+ 672:	0e 94 d4 02 	call	0x5a8	; 0x5a8 <apply_servo_outputs_high>
+        return;
+ 676:	17 c0       	rjmp	.+46     	; 0x6a6 <__vector_14+0xb4>
+    }
+
+    for (uint8_t i = 0U; i < SERVO_COUNT; i++)
+    {
+        if (frameTick == g_servoTicks[i])
+ 678:	ec 2f       	mov	r30, r28
+ 67a:	f0 e0       	ldi	r31, 0x00	; 0
+ 67c:	ee 0f       	add	r30, r30
+ 67e:	ff 1f       	adc	r31, r31
+ 680:	e7 5f       	subi	r30, 0xF7	; 247
+ 682:	fe 4f       	sbci	r31, 0xFE	; 254
+ 684:	20 81       	ld	r18, Z
+ 686:	31 81       	ldd	r19, Z+1	; 0x01
+ 688:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <frameTick.1621>
+ 68c:	90 91 3f 01 	lds	r25, 0x013F	; 0x80013f <frameTick.1621+0x1>
+ 690:	28 17       	cp	r18, r24
+ 692:	39 07       	cpc	r19, r25
+ 694:	19 f4       	brne	.+6      	; 0x69c <__vector_14+0xaa>
+        {
+            clear_servo_output(i);
+ 696:	8c 2f       	mov	r24, r28
+ 698:	0e 94 e1 02 	call	0x5c2	; 0x5c2 <clear_servo_output>
+        frameTick = 0U;
+        apply_servo_outputs_high();
+        return;
+    }
+
+    for (uint8_t i = 0U; i < SERVO_COUNT; i++)
+ 69c:	cf 5f       	subi	r28, 0xFF	; 255
+ 69e:	01 c0       	rjmp	.+2      	; 0x6a2 <__vector_14+0xb0>
+ 6a0:	c0 e0       	ldi	r28, 0x00	; 0
+ 6a2:	c4 30       	cpi	r28, 0x04	; 4
+ 6a4:	48 f3       	brcs	.-46     	; 0x678 <__vector_14+0x86>
+        if (frameTick == g_servoTicks[i])
+        {
+            clear_servo_output(i);
+        }
+    }
+}
+ 6a6:	ff 91       	pop	r31
+ 6a8:	ef 91       	pop	r30
+ 6aa:	cf 91       	pop	r28
+ 6ac:	bf 91       	pop	r27
+ 6ae:	af 91       	pop	r26
+ 6b0:	9f 91       	pop	r25
+ 6b2:	8f 91       	pop	r24
+ 6b4:	7f 91       	pop	r23
+ 6b6:	6f 91       	pop	r22
+ 6b8:	5f 91       	pop	r21
+ 6ba:	4f 91       	pop	r20
+ 6bc:	3f 91       	pop	r19
+ 6be:	2f 91       	pop	r18
+ 6c0:	0f 90       	pop	r0
+ 6c2:	0f be       	out	0x3f, r0	; 63
+ 6c4:	0f 90       	pop	r0
+ 6c6:	1f 90       	pop	r1
+ 6c8:	18 95       	reti
+
+000006ca <servo_set_us>:
+
+    apply_servo_outputs_high();
+}
+
+void servo_set_us(uint8_t servoIndex, uint16_t pulseUs)
+{
+ 6ca:	e8 2f       	mov	r30, r24
+    uint16_t ticks;
+
+    if (servoIndex >= SERVO_COUNT)
+ 6cc:	84 30       	cpi	r24, 0x04	; 4
+ 6ce:	40 f5       	brcc	.+80     	; 0x720 <servo_set_us+0x56>
+    {
+        return;
+    }
+
+    if (pulseUs < SERVO_MIN_US)
+ 6d0:	68 3e       	cpi	r22, 0xE8	; 232
+ 6d2:	23 e0       	ldi	r18, 0x03	; 3
+ 6d4:	72 07       	cpc	r23, r18
+ 6d6:	10 f4       	brcc	.+4      	; 0x6dc <servo_set_us+0x12>
+    {
+        pulseUs = SERVO_MIN_US;
+ 6d8:	68 ee       	ldi	r22, 0xE8	; 232
+ 6da:	73 e0       	ldi	r23, 0x03	; 3
+    }
+
+    if (pulseUs > SERVO_MAX_US)
+ 6dc:	61 3d       	cpi	r22, 0xD1	; 209
+ 6de:	87 e0       	ldi	r24, 0x07	; 7
+ 6e0:	78 07       	cpc	r23, r24
+ 6e2:	10 f0       	brcs	.+4      	; 0x6e8 <servo_set_us+0x1e>
+    {
+        pulseUs = SERVO_MAX_US;
+ 6e4:	60 ed       	ldi	r22, 0xD0	; 208
+ 6e6:	77 e0       	ldi	r23, 0x07	; 7
+    }
+
+    ticks = (uint16_t)(pulseUs / SERVO_TICK_US);
+ 6e8:	9b 01       	movw	r18, r22
+ 6ea:	36 95       	lsr	r19
+ 6ec:	27 95       	ror	r18
+ 6ee:	ab e7       	ldi	r26, 0x7B	; 123
+ 6f0:	b4 e1       	ldi	r27, 0x14	; 20
+ 6f2:	0e 94 6e 04 	call	0x8dc	; 0x8dc <__umulhisi3>
+ 6f6:	96 95       	lsr	r25
+ 6f8:	87 95       	ror	r24
+    if (ticks == 0U)
+ 6fa:	00 97       	sbiw	r24, 0x00	; 0
+ 6fc:	11 f4       	brne	.+4      	; 0x702 <servo_set_us+0x38>
+    {
+        ticks = 1U;
+ 6fe:	81 e0       	ldi	r24, 0x01	; 1
+ 700:	90 e0       	ldi	r25, 0x00	; 0
+    }
+
+    if (ticks >= SERVO_FRAME_TICKS)
+ 702:	80 39       	cpi	r24, 0x90	; 144
+ 704:	21 e0       	ldi	r18, 0x01	; 1
+ 706:	92 07       	cpc	r25, r18
+ 708:	10 f0       	brcs	.+4      	; 0x70e <servo_set_us+0x44>
+    {
+        ticks = SERVO_FRAME_TICKS - 1U;
+ 70a:	8f e8       	ldi	r24, 0x8F	; 143
+ 70c:	91 e0       	ldi	r25, 0x01	; 1
+    }
+
+    cli();
+ 70e:	f8 94       	cli
+    g_servoTicks[servoIndex] = ticks;
+ 710:	f0 e0       	ldi	r31, 0x00	; 0
+ 712:	ee 0f       	add	r30, r30
+ 714:	ff 1f       	adc	r31, r31
+ 716:	e7 5f       	subi	r30, 0xF7	; 247
+ 718:	fe 4f       	sbci	r31, 0xFE	; 254
+ 71a:	91 83       	std	Z+1, r25	; 0x01
+ 71c:	80 83       	st	Z, r24
+    sei();
+ 71e:	78 94       	sei
+ 720:	08 95       	ret
+
+00000722 <servo_init>:
+        }
+    }
+}
+
+void servo_init(void)
+{
+ 722:	cf 93       	push	r28
+    SERVO0_DDR |= (1U << SERVO0_PIN);
+ 724:	8a b1       	in	r24, 0x0a	; 10
+ 726:	84 60       	ori	r24, 0x04	; 4
+ 728:	8a b9       	out	0x0a, r24	; 10
+    SERVO1_DDR |= (1U << SERVO1_PIN);
+ 72a:	8a b1       	in	r24, 0x0a	; 10
+ 72c:	88 60       	ori	r24, 0x08	; 8
+ 72e:	8a b9       	out	0x0a, r24	; 10
+    SERVO2_DDR |= (1U << SERVO2_PIN);
+ 730:	8a b1       	in	r24, 0x0a	; 10
+ 732:	80 61       	ori	r24, 0x10	; 16
+ 734:	8a b9       	out	0x0a, r24	; 10
+    SERVO3_DDR |= (1U << SERVO3_PIN);
+ 736:	8a b1       	in	r24, 0x0a	; 10
+ 738:	80 62       	ori	r24, 0x20	; 32
+ 73a:	8a b9       	out	0x0a, r24	; 10
+
+    SERVO0_PORT &= ~(1U << SERVO0_PIN);
+ 73c:	8b b1       	in	r24, 0x0b	; 11
+ 73e:	8b 7f       	andi	r24, 0xFB	; 251
+ 740:	8b b9       	out	0x0b, r24	; 11
+    SERVO1_PORT &= ~(1U << SERVO1_PIN);
+ 742:	8b b1       	in	r24, 0x0b	; 11
+ 744:	87 7f       	andi	r24, 0xF7	; 247
+ 746:	8b b9       	out	0x0b, r24	; 11
+    SERVO2_PORT &= ~(1U << SERVO2_PIN);
+ 748:	8b b1       	in	r24, 0x0b	; 11
+ 74a:	8f 7e       	andi	r24, 0xEF	; 239
+ 74c:	8b b9       	out	0x0b, r24	; 11
+    SERVO3_PORT &= ~(1U << SERVO3_PIN);
+ 74e:	8b b1       	in	r24, 0x0b	; 11
+ 750:	8f 7d       	andi	r24, 0xDF	; 223
+ 752:	8b b9       	out	0x0b, r24	; 11
+
+    TCCR0A = (1U << WGM01);
+ 754:	82 e0       	ldi	r24, 0x02	; 2
+ 756:	84 bd       	out	0x24, r24	; 36
+    TCCR0B = (1U << CS01);
+ 758:	85 bd       	out	0x25, r24	; 37
+    OCR0A = 99U;
+ 75a:	93 e6       	ldi	r25, 0x63	; 99
+ 75c:	97 bd       	out	0x27, r25	; 39
+    TIMSK0 = (1U << OCIE0A);
+ 75e:	80 93 6e 00 	sts	0x006E, r24	; 0x80006e <__TEXT_REGION_LENGTH__+0x7f806e>
+
+    for (uint8_t i = 0U; i < SERVO_COUNT; i++)
+ 762:	c0 e0       	ldi	r28, 0x00	; 0
+ 764:	06 c0       	rjmp	.+12     	; 0x772 <servo_init+0x50>
+    {
+        servo_set_us(i, 1500U);
+ 766:	6c ed       	ldi	r22, 0xDC	; 220
+ 768:	75 e0       	ldi	r23, 0x05	; 5
+ 76a:	8c 2f       	mov	r24, r28
+ 76c:	0e 94 65 03 	call	0x6ca	; 0x6ca <servo_set_us>
+    TCCR0A = (1U << WGM01);
+    TCCR0B = (1U << CS01);
+    OCR0A = 99U;
+    TIMSK0 = (1U << OCIE0A);
+
+    for (uint8_t i = 0U; i < SERVO_COUNT; i++)
+ 770:	cf 5f       	subi	r28, 0xFF	; 255
+ 772:	c4 30       	cpi	r28, 0x04	; 4
+ 774:	c0 f3       	brcs	.-16     	; 0x766 <servo_init+0x44>
+    {
+        servo_set_us(i, 1500U);
+    }
+
+    apply_servo_outputs_high();
+ 776:	0e 94 d4 02 	call	0x5a8	; 0x5a8 <apply_servo_outputs_high>
+}
+ 77a:	cf 91       	pop	r28
+ 77c:	08 95       	ret
+
+0000077e <servo_map_adc_to_us>:
+}
+
+uint16_t servo_map_adc_to_us(uint16_t adcValue)
+{
+    uint32_t span = (uint32_t)(SERVO_MAX_US - SERVO_MIN_US);
+    return (uint16_t)(SERVO_MIN_US + ((uint32_t)adcValue * span) / 1023UL);
+ 77e:	9c 01       	movw	r18, r24
+ 780:	a8 ee       	ldi	r26, 0xE8	; 232
+ 782:	b3 e0       	ldi	r27, 0x03	; 3
+ 784:	0e 94 6e 04 	call	0x8dc	; 0x8dc <__umulhisi3>
+ 788:	2f ef       	ldi	r18, 0xFF	; 255
+ 78a:	33 e0       	ldi	r19, 0x03	; 3
+ 78c:	40 e0       	ldi	r20, 0x00	; 0
+ 78e:	50 e0       	ldi	r21, 0x00	; 0
+ 790:	0e 94 4c 04 	call	0x898	; 0x898 <__udivmodsi4>
+}
+ 794:	c9 01       	movw	r24, r18
+ 796:	88 51       	subi	r24, 0x18	; 24
+ 798:	9c 4f       	sbci	r25, 0xFC	; 252
+ 79a:	08 95       	ret
+
+0000079c <servo_millis>:
+
+uint16_t servo_millis(void)
+{
+    uint16_t snapshot;
+
+    cli();
+ 79c:	f8 94       	cli
+    snapshot = g_millis;
+ 79e:	80 91 40 01 	lds	r24, 0x0140	; 0x800140 <g_millis>
+ 7a2:	90 91 41 01 	lds	r25, 0x0141	; 0x800141 <g_millis+0x1>
+    sei();
+ 7a6:	78 94       	sei
+    return snapshot;
+}
+ 7a8:	08 95       	ret
+
+000007aa <__vector_18>:
+static volatile char g_uartBuffer[UART_BUFFER_SIZE];
+static volatile uint8_t g_uartIndex = 0U;
+static volatile bool g_uartLineReady = false;
+
+ISR(USART_RX_vect)
+{
+ 7aa:	1f 92       	push	r1
+ 7ac:	0f 92       	push	r0
+ 7ae:	0f b6       	in	r0, 0x3f	; 63
+ 7b0:	0f 92       	push	r0
+ 7b2:	11 24       	eor	r1, r1
+ 7b4:	8f 93       	push	r24
+ 7b6:	9f 93       	push	r25
+ 7b8:	ef 93       	push	r30
+ 7ba:	ff 93       	push	r31
+    char rx = UDR0;
+ 7bc:	80 91 c6 00 	lds	r24, 0x00C6	; 0x8000c6 <__TEXT_REGION_LENGTH__+0x7f80c6>
+
+    if (g_uartLineReady)
+ 7c0:	90 91 42 01 	lds	r25, 0x0142	; 0x800142 <g_uartLineReady>
+ 7c4:	91 11       	cpse	r25, r1
+ 7c6:	21 c0       	rjmp	.+66     	; 0x80a <__DATA_REGION_LENGTH__+0xa>
+    {
+        return;
+    }
+
+    if (rx == '\r')
+ 7c8:	8d 30       	cpi	r24, 0x0D	; 13
+ 7ca:	f9 f0       	breq	.+62     	; 0x80a <__DATA_REGION_LENGTH__+0xa>
+    {
+        return;
+    }
+
+    if (rx == '\n')
+ 7cc:	8a 30       	cpi	r24, 0x0A	; 10
+ 7ce:	61 f4       	brne	.+24     	; 0x7e8 <__vector_18+0x3e>
+    {
+        g_uartBuffer[g_uartIndex] = '\0';
+ 7d0:	e0 91 43 01 	lds	r30, 0x0143	; 0x800143 <g_uartIndex>
+ 7d4:	f0 e0       	ldi	r31, 0x00	; 0
+ 7d6:	ec 5b       	subi	r30, 0xBC	; 188
+ 7d8:	fe 4f       	sbci	r31, 0xFE	; 254
+ 7da:	10 82       	st	Z, r1
+        g_uartIndex = 0U;
+ 7dc:	10 92 43 01 	sts	0x0143, r1	; 0x800143 <g_uartIndex>
+        g_uartLineReady = true;
+ 7e0:	81 e0       	ldi	r24, 0x01	; 1
+ 7e2:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <g_uartLineReady>
+        return;
+ 7e6:	11 c0       	rjmp	.+34     	; 0x80a <__DATA_REGION_LENGTH__+0xa>
+    }
+
+    if (g_uartIndex < (UART_BUFFER_SIZE - 1U))
+ 7e8:	90 91 43 01 	lds	r25, 0x0143	; 0x800143 <g_uartIndex>
+ 7ec:	9f 33       	cpi	r25, 0x3F	; 63
+ 7ee:	58 f4       	brcc	.+22     	; 0x806 <__DATA_REGION_LENGTH__+0x6>
+    {
+        g_uartBuffer[g_uartIndex++] = rx;
+ 7f0:	e0 91 43 01 	lds	r30, 0x0143	; 0x800143 <g_uartIndex>
+ 7f4:	91 e0       	ldi	r25, 0x01	; 1
+ 7f6:	9e 0f       	add	r25, r30
+ 7f8:	90 93 43 01 	sts	0x0143, r25	; 0x800143 <g_uartIndex>
+ 7fc:	f0 e0       	ldi	r31, 0x00	; 0
+ 7fe:	ec 5b       	subi	r30, 0xBC	; 188
+ 800:	fe 4f       	sbci	r31, 0xFE	; 254
+ 802:	80 83       	st	Z, r24
+ 804:	02 c0       	rjmp	.+4      	; 0x80a <__DATA_REGION_LENGTH__+0xa>
+    }
+    else
+    {
+        g_uartIndex = 0U;
+ 806:	10 92 43 01 	sts	0x0143, r1	; 0x800143 <g_uartIndex>
+    }
+}
+ 80a:	ff 91       	pop	r31
+ 80c:	ef 91       	pop	r30
+ 80e:	9f 91       	pop	r25
+ 810:	8f 91       	pop	r24
+ 812:	0f 90       	pop	r0
+ 814:	0f be       	out	0x3f, r0	; 63
+ 816:	0f 90       	pop	r0
+ 818:	1f 90       	pop	r1
+ 81a:	18 95       	reti
+
+0000081c <uart_init>:
+
+void uart_init(uint16_t ubrr)
+{
+    UBRR0H = (uint8_t)(ubrr >> 8);
+ 81c:	90 93 c5 00 	sts	0x00C5, r25	; 0x8000c5 <__TEXT_REGION_LENGTH__+0x7f80c5>
+    UBRR0L = (uint8_t)(ubrr & 0xFFU);
+ 820:	80 93 c4 00 	sts	0x00C4, r24	; 0x8000c4 <__TEXT_REGION_LENGTH__+0x7f80c4>
+    UCSR0B = (1U << RXEN0) | (1U << TXEN0) | (1U << RXCIE0);
+ 824:	88 e9       	ldi	r24, 0x98	; 152
+ 826:	80 93 c1 00 	sts	0x00C1, r24	; 0x8000c1 <__TEXT_REGION_LENGTH__+0x7f80c1>
+    UCSR0C = (1U << UCSZ01) | (1U << UCSZ00);
+ 82a:	86 e0       	ldi	r24, 0x06	; 6
+ 82c:	80 93 c2 00 	sts	0x00C2, r24	; 0x8000c2 <__TEXT_REGION_LENGTH__+0x7f80c2>
+ 830:	08 95       	ret
+
+00000832 <uart_send_string>:
+}
+
+void uart_send_string(const char *text)
+{
+ 832:	fc 01       	movw	r30, r24
+    while (*text != '\0')
+ 834:	07 c0       	rjmp	.+14     	; 0x844 <uart_send_string+0x12>
+    {
+        while ((UCSR0A & (1U << UDRE0)) == 0U)
+ 836:	90 91 c0 00 	lds	r25, 0x00C0	; 0x8000c0 <__TEXT_REGION_LENGTH__+0x7f80c0>
+ 83a:	95 ff       	sbrs	r25, 5
+ 83c:	fc cf       	rjmp	.-8      	; 0x836 <uart_send_string+0x4>
+        {
+        }
+
+        UDR0 = *text;
+ 83e:	80 93 c6 00 	sts	0x00C6, r24	; 0x8000c6 <__TEXT_REGION_LENGTH__+0x7f80c6>
+        text++;
+ 842:	31 96       	adiw	r30, 0x01	; 1
+    UCSR0C = (1U << UCSZ01) | (1U << UCSZ00);
+}
+
+void uart_send_string(const char *text)
+{
+    while (*text != '\0')
+ 844:	80 81       	ld	r24, Z
+ 846:	81 11       	cpse	r24, r1
+ 848:	f6 cf       	rjmp	.-20     	; 0x836 <uart_send_string+0x4>
+        }
+
+        UDR0 = *text;
+        text++;
+    }
+}
+ 84a:	08 95       	ret
+
+0000084c <uart_read_line>:
+
+bool uart_read_line(char *buffer, uint8_t bufferSize)
+{
+ 84c:	ac 01       	movw	r20, r24
+    bool ready = false;
+
+    if (!g_uartLineReady || (bufferSize == 0U))
+ 84e:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <g_uartLineReady>
+ 852:	88 23       	and	r24, r24
+ 854:	01 f1       	breq	.+64     	; 0x896 <uart_read_line+0x4a>
+ 856:	66 23       	and	r22, r22
+ 858:	e9 f0       	breq	.+58     	; 0x894 <uart_read_line+0x48>
+    {
+        return false;
+    }
+
+    cli();
+ 85a:	f8 94       	cli
+    for (uint8_t i = 0U; i < bufferSize; i++)
+ 85c:	90 e0       	ldi	r25, 0x00	; 0
+ 85e:	0d c0       	rjmp	.+26     	; 0x87a <uart_read_line+0x2e>
+    {
+        buffer[i] = (char)g_uartBuffer[i];
+ 860:	e9 2f       	mov	r30, r25
+ 862:	f0 e0       	ldi	r31, 0x00	; 0
+ 864:	da 01       	movw	r26, r20
+ 866:	ae 0f       	add	r26, r30
+ 868:	bf 1f       	adc	r27, r31
+ 86a:	ec 5b       	subi	r30, 0xBC	; 188
+ 86c:	fe 4f       	sbci	r31, 0xFE	; 254
+ 86e:	20 81       	ld	r18, Z
+ 870:	2c 93       	st	X, r18
+        if (g_uartBuffer[i] == '\0')
+ 872:	20 81       	ld	r18, Z
+ 874:	22 23       	and	r18, r18
+ 876:	19 f0       	breq	.+6      	; 0x87e <uart_read_line+0x32>
+    {
+        return false;
+    }
+
+    cli();
+    for (uint8_t i = 0U; i < bufferSize; i++)
+ 878:	9f 5f       	subi	r25, 0xFF	; 255
+ 87a:	96 17       	cp	r25, r22
+ 87c:	88 f3       	brcs	.-30     	; 0x860 <uart_read_line+0x14>
+        if (g_uartBuffer[i] == '\0')
+        {
+            break;
+        }
+    }
+    g_uartLineReady = false;
+ 87e:	10 92 42 01 	sts	0x0142, r1	; 0x800142 <g_uartLineReady>
+    ready = true;
+    sei();
+ 882:	78 94       	sei
+
+    buffer[bufferSize - 1U] = '\0';
+ 884:	70 e0       	ldi	r23, 0x00	; 0
+ 886:	61 50       	subi	r22, 0x01	; 1
+ 888:	71 09       	sbc	r23, r1
+ 88a:	fa 01       	movw	r30, r20
+ 88c:	e6 0f       	add	r30, r22
+ 88e:	f7 1f       	adc	r31, r23
+ 890:	10 82       	st	Z, r1
+    return ready;
+ 892:	08 95       	ret
+{
+    bool ready = false;
+
+    if (!g_uartLineReady || (bufferSize == 0U))
+    {
+        return false;
+ 894:	80 e0       	ldi	r24, 0x00	; 0
+    ready = true;
+    sei();
+
+    buffer[bufferSize - 1U] = '\0';
+    return ready;
+}
+ 896:	08 95       	ret
+
+00000898 <__udivmodsi4>:
+ 898:	a1 e2       	ldi	r26, 0x21	; 33
+ 89a:	1a 2e       	mov	r1, r26
+ 89c:	aa 1b       	sub	r26, r26
+ 89e:	bb 1b       	sub	r27, r27
+ 8a0:	fd 01       	movw	r30, r26
+ 8a2:	0d c0       	rjmp	.+26     	; 0x8be <__udivmodsi4_ep>
+
+000008a4 <__udivmodsi4_loop>:
+ 8a4:	aa 1f       	adc	r26, r26
+ 8a6:	bb 1f       	adc	r27, r27
+ 8a8:	ee 1f       	adc	r30, r30
+ 8aa:	ff 1f       	adc	r31, r31
+ 8ac:	a2 17       	cp	r26, r18
+ 8ae:	b3 07       	cpc	r27, r19
+ 8b0:	e4 07       	cpc	r30, r20
+ 8b2:	f5 07       	cpc	r31, r21
+ 8b4:	20 f0       	brcs	.+8      	; 0x8be <__udivmodsi4_ep>
+ 8b6:	a2 1b       	sub	r26, r18
+ 8b8:	b3 0b       	sbc	r27, r19
+ 8ba:	e4 0b       	sbc	r30, r20
+ 8bc:	f5 0b       	sbc	r31, r21
+
+000008be <__udivmodsi4_ep>:
+ 8be:	66 1f       	adc	r22, r22
+ 8c0:	77 1f       	adc	r23, r23
+ 8c2:	88 1f       	adc	r24, r24
+ 8c4:	99 1f       	adc	r25, r25
+ 8c6:	1a 94       	dec	r1
+ 8c8:	69 f7       	brne	.-38     	; 0x8a4 <__udivmodsi4_loop>
+ 8ca:	60 95       	com	r22
+ 8cc:	70 95       	com	r23
+ 8ce:	80 95       	com	r24
+ 8d0:	90 95       	com	r25
+ 8d2:	9b 01       	movw	r18, r22
+ 8d4:	ac 01       	movw	r20, r24
+ 8d6:	bd 01       	movw	r22, r26
+ 8d8:	cf 01       	movw	r24, r30
+ 8da:	08 95       	ret
+
+000008dc <__umulhisi3>:
+ 8dc:	a2 9f       	mul	r26, r18
+ 8de:	b0 01       	movw	r22, r0
+ 8e0:	b3 9f       	mul	r27, r19
+ 8e2:	c0 01       	movw	r24, r0
+ 8e4:	a3 9f       	mul	r26, r19
+ 8e6:	70 0d       	add	r23, r0
+ 8e8:	81 1d       	adc	r24, r1
+ 8ea:	11 24       	eor	r1, r1
+ 8ec:	91 1d       	adc	r25, r1
+ 8ee:	b2 9f       	mul	r27, r18
+ 8f0:	70 0d       	add	r23, r0
+ 8f2:	81 1d       	adc	r24, r1
+ 8f4:	11 24       	eor	r1, r1
+ 8f6:	91 1d       	adc	r25, r1
+ 8f8:	08 95       	ret
+
+000008fa <atoi>:
+ 8fa:	fc 01       	movw	r30, r24
+ 8fc:	88 27       	eor	r24, r24
+ 8fe:	99 27       	eor	r25, r25
+ 900:	e8 94       	clt
+ 902:	21 91       	ld	r18, Z+
+ 904:	20 32       	cpi	r18, 0x20	; 32
+ 906:	e9 f3       	breq	.-6      	; 0x902 <__stack+0x3>
+ 908:	29 30       	cpi	r18, 0x09	; 9
+ 90a:	10 f0       	brcs	.+4      	; 0x910 <__stack+0x11>
+ 90c:	2e 30       	cpi	r18, 0x0E	; 14
+ 90e:	c8 f3       	brcs	.-14     	; 0x902 <__stack+0x3>
+ 910:	2b 32       	cpi	r18, 0x2B	; 43
+ 912:	41 f0       	breq	.+16     	; 0x924 <__stack+0x25>
+ 914:	2d 32       	cpi	r18, 0x2D	; 45
+ 916:	39 f4       	brne	.+14     	; 0x926 <__stack+0x27>
+ 918:	68 94       	set
+ 91a:	04 c0       	rjmp	.+8      	; 0x924 <__stack+0x25>
+ 91c:	0e 94 df 04 	call	0x9be	; 0x9be <__mulhi_const_10>
+ 920:	82 0f       	add	r24, r18
+ 922:	91 1d       	adc	r25, r1
+ 924:	21 91       	ld	r18, Z+
+ 926:	20 53       	subi	r18, 0x30	; 48
+ 928:	2a 30       	cpi	r18, 0x0A	; 10
+ 92a:	c0 f3       	brcs	.-16     	; 0x91c <__stack+0x1d>
+ 92c:	1e f4       	brtc	.+6      	; 0x934 <__stack+0x35>
+ 92e:	90 95       	com	r25
+ 930:	81 95       	neg	r24
+ 932:	9f 4f       	sbci	r25, 0xFF	; 255
+ 934:	08 95       	ret
+
+00000936 <strncmp>:
+ 936:	fb 01       	movw	r30, r22
+ 938:	dc 01       	movw	r26, r24
+ 93a:	41 50       	subi	r20, 0x01	; 1
+ 93c:	50 40       	sbci	r21, 0x00	; 0
+ 93e:	30 f0       	brcs	.+12     	; 0x94c <strncmp+0x16>
+ 940:	8d 91       	ld	r24, X+
+ 942:	01 90       	ld	r0, Z+
+ 944:	80 19       	sub	r24, r0
+ 946:	19 f4       	brne	.+6      	; 0x94e <strncmp+0x18>
+ 948:	00 20       	and	r0, r0
+ 94a:	b9 f7       	brne	.-18     	; 0x93a <strncmp+0x4>
+ 94c:	88 1b       	sub	r24, r24
+ 94e:	99 0b       	sbc	r25, r25
+ 950:	08 95       	ret
+
+00000952 <strncpy>:
+ 952:	fb 01       	movw	r30, r22
+ 954:	dc 01       	movw	r26, r24
+ 956:	41 50       	subi	r20, 0x01	; 1
+ 958:	50 40       	sbci	r21, 0x00	; 0
+ 95a:	48 f0       	brcs	.+18     	; 0x96e <strncpy+0x1c>
+ 95c:	01 90       	ld	r0, Z+
+ 95e:	0d 92       	st	X+, r0
+ 960:	00 20       	and	r0, r0
+ 962:	c9 f7       	brne	.-14     	; 0x956 <strncpy+0x4>
+ 964:	01 c0       	rjmp	.+2      	; 0x968 <strncpy+0x16>
+ 966:	1d 92       	st	X+, r1
+ 968:	41 50       	subi	r20, 0x01	; 1
+ 96a:	50 40       	sbci	r21, 0x00	; 0
+ 96c:	e0 f7       	brcc	.-8      	; 0x966 <strncpy+0x14>
+ 96e:	08 95       	ret
+
+00000970 <strtok_r>:
+ 970:	fa 01       	movw	r30, r20
+ 972:	a1 91       	ld	r26, Z+
+ 974:	b0 81       	ld	r27, Z
+ 976:	00 97       	sbiw	r24, 0x00	; 0
+ 978:	19 f4       	brne	.+6      	; 0x980 <strtok_r+0x10>
+ 97a:	10 97       	sbiw	r26, 0x00	; 0
+ 97c:	e1 f0       	breq	.+56     	; 0x9b6 <strtok_r+0x46>
+ 97e:	cd 01       	movw	r24, r26
+ 980:	dc 01       	movw	r26, r24
+ 982:	cd 01       	movw	r24, r26
+ 984:	0d 90       	ld	r0, X+
+ 986:	00 20       	and	r0, r0
+ 988:	11 f4       	brne	.+4      	; 0x98e <strtok_r+0x1e>
+ 98a:	c0 01       	movw	r24, r0
+ 98c:	13 c0       	rjmp	.+38     	; 0x9b4 <strtok_r+0x44>
+ 98e:	fb 01       	movw	r30, r22
+ 990:	21 91       	ld	r18, Z+
+ 992:	22 23       	and	r18, r18
+ 994:	19 f0       	breq	.+6      	; 0x99c <strtok_r+0x2c>
+ 996:	20 15       	cp	r18, r0
+ 998:	d9 f7       	brne	.-10     	; 0x990 <strtok_r+0x20>
+ 99a:	f3 cf       	rjmp	.-26     	; 0x982 <strtok_r+0x12>
+ 99c:	fb 01       	movw	r30, r22
+ 99e:	21 91       	ld	r18, Z+
+ 9a0:	20 15       	cp	r18, r0
+ 9a2:	19 f4       	brne	.+6      	; 0x9aa <strtok_r+0x3a>
+ 9a4:	1e 92       	st	-X, r1
+ 9a6:	11 96       	adiw	r26, 0x01	; 1
+ 9a8:	06 c0       	rjmp	.+12     	; 0x9b6 <strtok_r+0x46>
+ 9aa:	22 23       	and	r18, r18
+ 9ac:	c1 f7       	brne	.-16     	; 0x99e <strtok_r+0x2e>
+ 9ae:	0d 90       	ld	r0, X+
+ 9b0:	00 20       	and	r0, r0
+ 9b2:	a1 f7       	brne	.-24     	; 0x99c <strtok_r+0x2c>
+ 9b4:	d0 01       	movw	r26, r0
+ 9b6:	fa 01       	movw	r30, r20
+ 9b8:	a1 93       	st	Z+, r26
+ 9ba:	b0 83       	st	Z, r27
+ 9bc:	08 95       	ret
+
+000009be <__mulhi_const_10>:
+ 9be:	7a e0       	ldi	r23, 0x0A	; 10
+ 9c0:	97 9f       	mul	r25, r23
+ 9c2:	90 2d       	mov	r25, r0
+ 9c4:	87 9f       	mul	r24, r23
+ 9c6:	80 2d       	mov	r24, r0
+ 9c8:	91 0d       	add	r25, r1
+ 9ca:	11 24       	eor	r1, r1
+ 9cc:	08 95       	ret
+
+000009ce <eeprom_read_block>:
+ 9ce:	dc 01       	movw	r26, r24
+ 9d0:	cb 01       	movw	r24, r22
+
+000009d2 <eeprom_read_blraw>:
+ 9d2:	fc 01       	movw	r30, r24
+ 9d4:	f9 99       	sbic	0x1f, 1	; 31
+ 9d6:	fe cf       	rjmp	.-4      	; 0x9d4 <eeprom_read_blraw+0x2>
+ 9d8:	06 c0       	rjmp	.+12     	; 0x9e6 <eeprom_read_blraw+0x14>
+ 9da:	f2 bd       	out	0x22, r31	; 34
+ 9dc:	e1 bd       	out	0x21, r30	; 33
+ 9de:	f8 9a       	sbi	0x1f, 0	; 31
+ 9e0:	31 96       	adiw	r30, 0x01	; 1
+ 9e2:	00 b4       	in	r0, 0x20	; 32
+ 9e4:	0d 92       	st	X+, r0
+ 9e6:	41 50       	subi	r20, 0x01	; 1
+ 9e8:	50 40       	sbci	r21, 0x00	; 0
+ 9ea:	b8 f7       	brcc	.-18     	; 0x9da <eeprom_read_blraw+0x8>
+ 9ec:	08 95       	ret
+
+000009ee <eeprom_update_block>:
+ 9ee:	dc 01       	movw	r26, r24
+ 9f0:	a4 0f       	add	r26, r20
+ 9f2:	b5 1f       	adc	r27, r21
+ 9f4:	41 50       	subi	r20, 0x01	; 1
+ 9f6:	50 40       	sbci	r21, 0x00	; 0
+ 9f8:	48 f0       	brcs	.+18     	; 0xa0c <eeprom_update_block+0x1e>
+ 9fa:	cb 01       	movw	r24, r22
+ 9fc:	84 0f       	add	r24, r20
+ 9fe:	95 1f       	adc	r25, r21
+ a00:	2e 91       	ld	r18, -X
+ a02:	0e 94 08 05 	call	0xa10	; 0xa10 <eeprom_update_r18>
+ a06:	41 50       	subi	r20, 0x01	; 1
+ a08:	50 40       	sbci	r21, 0x00	; 0
+ a0a:	d0 f7       	brcc	.-12     	; 0xa00 <eeprom_update_block+0x12>
+ a0c:	08 95       	ret
+
+00000a0e <eeprom_update_byte>:
+ a0e:	26 2f       	mov	r18, r22
+
+00000a10 <eeprom_update_r18>:
+ a10:	f9 99       	sbic	0x1f, 1	; 31
+ a12:	fe cf       	rjmp	.-4      	; 0xa10 <eeprom_update_r18>
+ a14:	92 bd       	out	0x22, r25	; 34
+ a16:	81 bd       	out	0x21, r24	; 33
+ a18:	f8 9a       	sbi	0x1f, 0	; 31
+ a1a:	01 97       	sbiw	r24, 0x01	; 1
+ a1c:	00 b4       	in	r0, 0x20	; 32
+ a1e:	02 16       	cp	r0, r18
+ a20:	39 f0       	breq	.+14     	; 0xa30 <eeprom_update_r18+0x20>
+ a22:	1f ba       	out	0x1f, r1	; 31
+ a24:	20 bd       	out	0x20, r18	; 32
+ a26:	0f b6       	in	r0, 0x3f	; 63
+ a28:	f8 94       	cli
+ a2a:	fa 9a       	sbi	0x1f, 2	; 31
+ a2c:	f9 9a       	sbi	0x1f, 1	; 31
+ a2e:	0f be       	out	0x3f, r0	; 63
+ a30:	08 95       	ret
+
+00000a32 <_exit>:
+ a32:	f8 94       	cli
+
+00000a34 <__stop_program>:
+ a34:	ff cf       	rjmp	.-2      	; 0xa34 <__stop_program>
